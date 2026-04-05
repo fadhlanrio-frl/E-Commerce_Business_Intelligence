@@ -1,28 +1,28 @@
 # ── Web Framework ─────────────────────────────────────────────
-fastapi==0.111.0
-uvicorn==0.30.0
-python-multipart==0.0.9
+fastapi>=0.111.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
 
 # ── UI ────────────────────────────────────────────────────────
-streamlit==1.35.0
-requests==2.32.2
+streamlit>=1.35.0
+requests>=2.32.0
 
 # ── AI / LLM ─────────────────────────────────────────────────
-openai==1.35.0
-langchain==0.2.0
-langchain-openai==0.1.8
+openai>=1.35.0,<2.0.0
+langchain>=0.2.0
+langchain-openai>=0.1.8,<0.2.0
 
 # ── Vector Database ───────────────────────────────────────────
-qdrant-client==1.9.1
+qdrant-client>=1.9.1
 
 # ── Observability ─────────────────────────────────────────────
-langfuse==2.36.1
+langfuse>=2.36.1
 
 # ── Data Processing ───────────────────────────────────────────
-pandas==2.2.2
-numpy==1.26.4
-sqlalchemy==2.0.30
+pandas>=2.2.0
+numpy>=1.26.0
+sqlalchemy>=2.0.0
 
 # ── Utilities ─────────────────────────────────────────────────
-python-dotenv==1.0.1
-Pillow==10.3.0
+python-dotenv>=1.0.0
+Pillow>=10.0.0
