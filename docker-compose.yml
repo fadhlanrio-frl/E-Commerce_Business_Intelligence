@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  # ── FastAPI Backend ─────────────────────────────────────────────────────
+  api:
+    build: .
+    container_name: olist-ai-api
+    ports:
+      - "${API_PORT:-8000}:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./database:/app/database
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  # ── Streamlit Frontend ──────────────────────────────────────────────────
+  ui:
+    image: python:3.11-slim
+    container_name: olist-ai-ui
+    working_dir: /app
+    command: >
+      bash -c "pip install streamlit requests --quiet &&
+               streamlit run ui/app.py
+               --server.port 8501
+               --server.address 0.0.0.0
+               --server.headless true"
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+# ── Quick Start ──────────────────────────────────────────────────────────────
+# 1. cp .env.example .env  (isi API keys)
+# 2. Taruh CSV dataset di folder data/
+# 3. python scripts/prepare_data.py
+# 4. python scripts/build_sqlite.py
+# 5. python scripts/build_qdrant.py
+# 6. docker-compose up --build
+#
+# Akses:
+#   API       → http://localhost:8000
+#   API Docs  → http://localhost:8000/docs
+#   Streamlit → http://localhost:8501
+#   Langfuse  → https://cloud.langfuse.com
